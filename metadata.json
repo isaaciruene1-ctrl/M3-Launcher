@@ -1,0 +1,6 @@
+{
+  "name": "M3 Launcher",
+  "description": "Pixel-inspired Material 3 Android home-screen launcher with real app discovery, persistent home grid and folders, bottom search pill, A-Z app drawer, and live Android widget hosting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

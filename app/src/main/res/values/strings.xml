@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">M3 Launcher</string>
+    <string name="home_search_hint">Search</string>
+    <string name="drawer_search_hint">Search your apps</string>
+    <string name="drawer_all_category">All</string>
+    <string name="drawer_open_button">All apps</string>
+    <string name="home_empty_hint">Touch and hold anywhere for wallpaper &amp; widgets</string>
+    <string name="no_apps_found">No launchable apps were found on this device.</string>
+    <string name="no_search_results">No matching apps, shortcuts, or actions</string>
+    <string name="settings_title">Home settings</string>
+    <string name="wallpaper_style_title">Wallpaper &amp; style</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_empty">No widgets available from installed apps.</string>
+    <string name="default_launcher_set">Active default home app</string>
+    <string name="default_launcher_not_set">Not set as default home app</string>
+    <string name="set_as_default_launcher">Set as default launcher</string>
+    <string name="cd_search_icon">Search</string>
+    <string name="cd_voice_search">Voice search</string>
+    <string name="cd_lens_search">Visual search with Lens</string>
+    <string name="cd_settings_action">Open home settings</string>
+    <string name="cd_widgets_action">Add widgets</string>
+    <string name="cd_app_drawer">Open app drawer</string>
+    <string name="cd_close_drawer">Close app drawer</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_folder_icon">Open folder %1$s</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="notification_listener_label">M3 Launcher Notification Dots</string>
+</resources>
