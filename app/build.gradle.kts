@@ -9,17 +9,18 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
-val debugKeystoreFile = rootProject.file("debug.keystore")
+val debugKeystoreProvider = layout.projectDirectory.file("debug.keystore")
 
 val ensureDebugKeystore by tasks.registering(Exec::class) {
-  outputs.file(debugKeystoreFile)
-  onlyIf { !debugKeystoreFile.exists() }
+  val keystoreFile = debugKeystoreProvider.asFile
+  outputs.file(debugKeystoreProvider)
+  onlyIf { !keystoreFile.exists() }
   commandLine(
     "keytool",
     "-genkeypair",
     "-v",
     "-keystore",
-    debugKeystoreFile.absolutePath,
+    keystoreFile.absolutePath,
     "-storepass",
     "android",
     "-alias",
@@ -68,7 +69,7 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = debugKeystoreFile
+      storeFile = debugKeystoreProvider.asFile
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
