@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -6,6 +7,40 @@ plugins {
   alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
+}
+
+val debugKeystoreFile = rootProject.file("debug.keystore")
+
+val ensureDebugKeystore by tasks.registering(Exec::class) {
+  outputs.file(debugKeystoreFile)
+  onlyIf { !debugKeystoreFile.exists() }
+  commandLine(
+    "keytool",
+    "-genkeypair",
+    "-v",
+    "-keystore",
+    debugKeystoreFile.absolutePath,
+    "-storepass",
+    "android",
+    "-alias",
+    "androiddebugkey",
+    "-keypass",
+    "android",
+    "-keyalg",
+    "RSA",
+    "-keysize",
+    "2048",
+    "-validity",
+    "10000",
+    "-dname",
+    "CN=Android Debug,O=Android,C=US"
+  )
+}
+
+tasks.configureEach {
+  if (name.startsWith("validateSigningDebug")) {
+    dependsOn(ensureDebugKeystore)
+  }
 }
 
 android {
@@ -33,7 +68,7 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
+      storeFile = debugKeystoreFile
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
